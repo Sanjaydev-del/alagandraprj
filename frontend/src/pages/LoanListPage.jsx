@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import axios from 'axios';
+import api from '../api';
 import { useNavigate } from 'react-router-dom';
 import { Eye, RefreshCw } from 'lucide-react';
 
@@ -11,7 +11,7 @@ export default function LoanListPage() {
 
   const fetchLoans = () => {
     setLoading(true);
-    axios.get('http://localhost:5000/api/loans')
+    api.get('/loans')
       .then(res => setLoans(res.data))
       .finally(() => setLoading(false));
   };

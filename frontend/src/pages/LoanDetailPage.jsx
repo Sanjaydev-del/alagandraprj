@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import axios from 'axios';
+import api from '../api';
 import { useParams, useNavigate } from 'react-router-dom';
 import { ArrowLeft, Printer } from 'lucide-react';
 
@@ -10,7 +10,7 @@ export default function LoanDetailPage() {
   const [loading, setLoading] = useState(true);
 
   const fetchLoan = () => {
-    axios.get(`http://localhost:5000/api/loans/${id}`)
+    api.get(`/loans/${id}`)
       .then(res => setLoan(res.data))
       .finally(() => setLoading(false));
   };

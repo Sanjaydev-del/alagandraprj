@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import axios from 'axios';
+import api from '../api';
 import { Users, TrendingUp, CheckCircle, DollarSign } from 'lucide-react';
 
 export default function Dashboard() {
@@ -8,7 +8,7 @@ export default function Dashboard() {
   const [error, setError] = useState('');
 
   useEffect(() => {
-    axios.get('http://localhost:5000/api/dashboard')
+    api.get('/dashboard')
       .then(res => setStats(res.data))
       .catch(() => setError('Failed to load dashboard data'))
       .finally(() => setLoading(false));

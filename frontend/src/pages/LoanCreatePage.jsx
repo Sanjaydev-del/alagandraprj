@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import axios from 'axios';
+import api from '../api';
 import { useNavigate } from 'react-router-dom';
 
 export default function LoanCreatePage() {
@@ -16,7 +16,7 @@ export default function LoanCreatePage() {
   const navigate = useNavigate();
 
   useEffect(() => {
-    axios.get('http://localhost:5000/api/customers').then(res => setCustomers(res.data));
+    api.get('/customers').then(res => setCustomers(res.data));
   }, []);
 
   useEffect(() => {
@@ -40,7 +40,7 @@ export default function LoanCreatePage() {
     e.preventDefault();
     if (!validate()) return;
     try {
-      await axios.post('http://localhost:5000/api/loans', {
+      await api.post('/loans', {
         ...form,
         net_weight: calculated.net_weight,
         loan_amount: calculated.loan_amount,

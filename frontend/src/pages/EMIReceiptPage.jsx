@@ -1,5 +1,5 @@
 import React, { useEffect, useState, useRef } from 'react';
-import axios from 'axios';
+import api from '../api';
 import { Printer } from 'lucide-react';
 
 export default function EMIReceiptPage() {
@@ -11,7 +11,7 @@ export default function EMIReceiptPage() {
   const receiptRef = useRef();
 
   useEffect(() => {
-    axios.get('http://localhost:5000/api/loans')
+    api.get('/loans')
       .then(res => setLoans(res.data.filter(l => l.status === 'active')));
   }, []);
 
@@ -27,7 +27,7 @@ export default function EMIReceiptPage() {
     e.preventDefault();
     if (!validate()) return;
     try {
-      const res = await axios.post('http://localhost:5000/api/loans/emi', form);
+      const res = await api.post('/loans/emi', form);
       const loan = loans.find(l => l.id == form.loan_id);
       setReceipt({
         receiptId: res.data.id,

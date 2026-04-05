@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import axios from 'axios';
+import api from '../api';
 import { XCircle } from 'lucide-react';
 
 export default function ForeclosurePage() {
@@ -9,13 +9,13 @@ export default function ForeclosurePage() {
   const [loading, setLoading] = useState(false);
 
   useEffect(() => {
-    axios.get('http://localhost:5000/api/loans')
+    api.get('/loans')
       .then(res => setLoans(res.data.filter(l => l.status === 'active')));
   }, []);
 
   const handleSelect = async (loanId) => {
     if (!loanId) { setSelectedLoan(null); return; }
-    const res = await axios.get(`http://localhost:5000/api/loans/${loanId}`);
+    const res = await api.get(`/loans/${loanId}`);
     setSelectedLoan(res.data);
   };
 
@@ -36,10 +36,10 @@ export default function ForeclosurePage() {
     if (!window.confirm(`Close Loan #${selectedLoan.id}? Payable amount: ₹${balance.toLocaleString('en-IN', { maximumFractionDigits: 2 })}. This action cannot be undone.`)) return;
     setLoading(true);
     try {
-      await axios.post('http://localhost:5000/api/loans/close', { loan_id: selectedLoan.id });
+      await api.post('/loans/close', { loan_id: selectedLoan.id });
       setMsg({ type: 'success', text: `Loan #${selectedLoan.id} closed successfully!` });
       setSelectedLoan(null);
-      const res = await axios.get('http://localhost:5000/api/loans');
+      const res = await api.get('/loans');
       setLoans(res.data.filter(l => l.status === 'active'));
     } catch (err) {
       setMsg({ type: 'error', text: err.response?.data?.message || 'Failed to close loan' });

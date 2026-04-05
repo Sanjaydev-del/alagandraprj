@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import axios from 'axios';
+import api from '../api';
 import { UserPlus, Search, Edit2, Trash2, Image } from 'lucide-react';
 
 const emptyForm = { name: '', phone: '', address: '', photo_url: '' };
@@ -16,9 +16,9 @@ export default function CustomersPage() {
 
   const fetchCustomers = (q = '') => {
     const url = q
-      ? `http://localhost:5000/api/customers/search?q=${encodeURIComponent(q)}`
-      : 'http://localhost:5000/api/customers';
-    axios.get(url).then(res => setCustomers(res.data)).finally(() => setLoading(false));
+      ? `/customers/search?q=${encodeURIComponent(q)}`
+      : '/customers';
+    api.get(url).then(res => setCustomers(res.data)).finally(() => setLoading(false));
   };
 
   useEffect(() => { fetchCustomers(); }, []);
@@ -38,10 +38,10 @@ export default function CustomersPage() {
     if (!validate()) return;
     try {
       if (editId) {
-        await axios.put(`http://localhost:5000/api/customers/${editId}`, form);
+        await api.put(`/customers/${editId}`, form);
         setMsg({ type: 'success', text: 'Customer updated successfully!' });
       } else {
-        await axios.post('http://localhost:5000/api/customers', form);
+        await api.post('/customers', form);
         setMsg({ type: 'success', text: 'Customer added successfully!' });
       }
       setShowForm(false);
@@ -63,7 +63,7 @@ export default function CustomersPage() {
   const handleDelete = async (id) => {
     if (!window.confirm('Delete this customer? All associated loans will also be deleted.')) return;
     try {
-      await axios.delete(`http://localhost:5000/api/customers/${id}`);
+      await api.delete(`/customers/${id}`);
       setMsg({ type: 'success', text: 'Customer deleted.' });
       fetchCustomers(searchQ);
     } catch (err) {

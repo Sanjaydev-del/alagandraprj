@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import axios from 'axios';
+import api from '../api';
 import { RefreshCw } from 'lucide-react';
 
 export default function StockPage() {
@@ -9,7 +9,7 @@ export default function StockPage() {
 
   const fetchLoans = () => {
     setLoading(true);
-    axios.get('http://localhost:5000/api/loans')
+    api.get('/loans')
       .then(res => setLoans(res.data))
       .finally(() => setLoading(false));
   };
