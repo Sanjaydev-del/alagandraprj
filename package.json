@@ -1,0 +1,12 @@
+{
+  "name": "alagandra-root",
+  "version": "1.0.0",
+  "description": "Root project to start backend and frontend easily",
+  "scripts": {
+    "start": "npm run start --prefix backend",
+    "dev:frontend": "npm run dev --prefix frontend",
+    "dev:backend": "npm run dev --prefix backend",
+    "dev": "start cmd /k \"npm run dev:backend\" & start cmd /k \"npm run dev:frontend\"",
+    "install:all": "npm install --prefix backend & npm install --prefix frontend"
+  }
+}
