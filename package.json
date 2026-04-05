@@ -1,14 +1,21 @@
 {
   "name": "alagandra-root",
   "version": "1.0.0",
-  "description": "Root project to start backend and frontend easily",
+  "description": "Alagandra Gold - Jewel Loan Management System",
   "scripts": {
     "start": "npm run start --prefix backend",
     "dev:frontend": "npm run dev --prefix frontend",
     "dev:backend": "npm run dev --prefix backend",
     "dev": "start cmd /k \"npm run dev:backend\" & start cmd /k \"npm run dev:frontend\"",
     "build": "npm run build --prefix frontend",
-    "postinstall": "npm install --prefix backend && npm install --prefix frontend",
-    "install:all": "npm install --prefix backend & npm install --prefix frontend"
+    "postinstall": "npm install --prefix backend && npm install --prefix frontend"
+  },
+  "dependencies": {
+    "bcrypt": "^6.0.0",
+    "cors": "^2.8.6",
+    "dotenv": "^17.4.0",
+    "express": "^5.2.1",
+    "jsonwebtoken": "^9.0.3",
+    "mysql2": "^3.20.0"
   }
 }

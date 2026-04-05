@@ -2,12 +2,14 @@ const mysql = require('mysql2');
 require('dotenv').config();
 
 const pool = mysql.createPool({
-    host: process.env.DB_HOST,
-    user: process.env.DB_USER,
-    password: process.env.DB_PASS,
-    database: process.env.DB_NAME,
+    host: 'gateway01.ap-southeast-1.prod.aws.tidbcloud.com',
+    port: 4000,
+    user: '4Bx3UsjsBNxZYS5.root',
+    password: 'S4GkHkUbiSeQoMLz',
+    database: 'test',
+    ssl: { minVersion: 'TLSv1.2', rejectUnauthorized: true },
     waitForConnections: true,
-    connectionLimit: 10,
+    connectionLimit: 1, // Vercel handles many connections; keep pool small per lambda
     queueLimit: 0,
     multipleStatements: true
 });
